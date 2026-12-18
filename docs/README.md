@@ -103,7 +103,7 @@ Under review at **IEEE Transactions on Visualization and Computer Graphics**. [[
 
 - Reviewer for IEEE VIS 2026
 - Reviewer for IEEE Transactions on Visualization and Computer Graphics (TVCG) 2026
-- Reviewer for PacificVis 2023, 2026
+- Reviewer for PacificVis 2024, 2027
 - Student Volunteer for IEEE VIS, 2023 - 2026
 - Reviewer for Computational Visual Media (CVM) 2021
 
