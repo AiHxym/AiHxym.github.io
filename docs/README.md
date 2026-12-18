@@ -41,9 +41,9 @@ Yumeng Xue is a final-year Ph.D. candidate in the [Visual Computing Group](https
 ## Publications
 
 - *ibUMAP: Coherent and Scalable Field Evaluation for UMAP Optimization*<br>
-Bin Chen, **Yumeng Xue**<sup>†</sup>, Patrick Paetzold, Yunhai Wang, and Oliver Deussen<br>
+Bin Chen, **Yumeng Xue**<sup>*</sup>, Patrick Paetzold, Yunhai Wang, and Oliver Deussen<br>
 **International Conference on Learning Representations (ICLR)**, 2027. [[arXiv]](https://arxiv.org/abs/2610.01445)<br>
-†: Corresponding author
+*: Corresponding author
 
 - *Structuring Line Ensembles with Path-Integrated Fidelity and Structural Inconsistency Fields*<br>
 **Yumeng Xue**, Patrick Paetzold, Bin Chen, Yunhai Wang, Christophe Hurter, and Oliver Deussen<br>
