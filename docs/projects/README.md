@@ -10,13 +10,25 @@ Here are some works of mine :books:
 
 <ProjectCard>
 
+  **ibUMAP: Coherent and Scalable Field Evaluation for UMAP Optimization**
+
+  *International Conference on Learning Representations (ICLR), 2027*
+
+  UMAP achieves scalable layout optimization through stochastic negative sampling. However, this stochasticity can lead to unstable embeddings across reruns and downstream reuse, as the estimated repulsive forces depend on the ordering of sampling events. We present ibUMAP, a coherent field-based alternative that evaluates attraction and repulsion from a shared embedding snapshot and applies them synchronously. Its degree-weighted repulsive field is motivated by the conditional expectation of negative sampling for a fixed embedding and represented by three scalar moments, which are evaluated efficiently on CPUs and GPUs using an interpolation-based FFT scheme. This formulation avoids explicit all-pairs computations while inducing optimization dynamics that differ from those of standard online UMAP. Controlled experiments show that synchrony and kernel capping alter the local-global fidelity trade-off, whereas FFT evaluation produces small average changes in final quality. End-to-end benchmarks show median speedups of 3.29x unseeded and 5.79x seeded over umap-learn on CPU, and 1.44x over cuML on million-scale datasets under unseeded GPU execution. These gains accompany greater run-to-run stability and measurable fidelity trade-offs.
+
+  [[arXiv](https://arxiv.org/abs/2610.01445)]
+
+</ProjectCard>
+
+<ProjectCard>
+
   **Structuring Line Ensembles with Path-Integrated Fidelity and Structural Inconsistency Fields**
 
-  *IEEE Transactions on Visualization and Computer Graphics, to appear, 2027*
+  *IEEE Transactions on Visualization and Computer Graphics (Proc. VIS 2026), to appear, 2027*
 
   When visualizing large-scale line ensembles, trajectory continuity and visual scalability are inherently antagonistic. Trajectory-centric methods preserve path information but rapidly degenerate into clutter as line density increases and mutual occlusion dominates. In contrast, field-based density representations enhance visibility while sacrificing structural coherence: density reflects accumulation rather than agreement, such that scalar aggregation alone cannot discriminate between consistent and conflicting configurations. Rather than replacing density-based views, we complement them with a path-integrated trajectory-fidelity measure that quantifies the agreement of each trajectory with a surrounding tensor field. By projecting this passage-centered structural support back into image space, we obtain what we call a Structural Inconsistency Field, which localizes regions where dense patterns correspond to coherent structure versus disagreement, outliers, or connectivity-induced ambiguity. Dynamic leave-one-out correction reduces self-bias in the path integral. Efficient fixed-grid updates combined with prefix-sum evaluation enable interactive analysis and iterative extraction of coherent structures. Synthetic benchmarks, scalability analyses, and real-world case studies demonstrate that, when paired with conventional density views, the proposed method disambiguates dense line patterns by exposing spatially localized coherence and structural breakdown that remain concealed in density-only representations.
 
-  [[arXiv](https://arxiv.org/abs/2607.25121)] [[Page](/projects/pubs/structuring)]
+  [[arXiv](https://arxiv.org/abs/2607.25121)] [[Code](https://github.com/AiHxym/structuring-line-ensembles)] [[Demo](https://structuring-line-ensembles.vercel.app/)] [[Page](/projects/pubs/structuring)]
 
 </ProjectCard>
 

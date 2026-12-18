@@ -2,7 +2,7 @@
 
 # Structuring Line Ensembles with Path-Integrated Fidelity and Structural Inconsistency Fields
 
-## (<a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=2945">IEEE Transactions on Visualization and Computer Graphics</a>, to appear 2027)
+## (Proceedings of <a href="https://ieeevis.org/year/2026/welcome/">IEEE VIS 2026</a>)
 
 ### <a href="http://www.yumengxue.net/" target="_blank">Yumeng Xue</a><sup>1</sup>&nbsp; &nbsp; Patrick Paetzold<sup>1</sup>&nbsp; &nbsp; Bin Chen<sup>1</sup>&nbsp; &nbsp; <a href="http://www.yunhaiwang.net/" target="_blank">Yunhai Wang</a><sup>2</sup>&nbsp; &nbsp; <br/> <a href="https://recherche.enac.fr/~hurter/" target="_blank">Christophe Hurter</a><sup>3,4</sup>&nbsp; &nbsp; <a href="https://www.cgmi.uni-konstanz.de/en/persons/prof-dr-oliver-deussen/" target="_blank">Oliver Deussen</a><sup>1</sup>&nbsp; &nbsp;
 <sup>**1**</sup>**University of Konstanz** &nbsp;
@@ -17,7 +17,9 @@ When visualizing large-scale line ensembles, trajectory continuity and visual sc
 
 ## Materials
 **Preprint**: <a href="https://arxiv.org/abs/2607.25121" target="_blank">arXiv:2607.25121</a> <br>
-**Source Code**: <a href="https://github.com/AiHxym/structuring-line-ensembles" target="_blank">github.com/AiHxym/structuring-line-ensembles</a>
+**Online Demo**: <a href="https://structuring-line-ensembles.vercel.app/" target="_blank">structuring-line-ensembles.vercel.app</a> <br>
+**Source Code**: <a href="https://github.com/AiHxym/structuring-line-ensembles" target="_blank">github.com/AiHxym/structuring-line-ensembles</a> <br>
+**Talk**: <a href="https://ieeevis.org/year/2026/program/content/7054a665-8773-4ec6-8f55-9afe7b526870/" target="_blank">IEEE VIS 2026 program</a>
 
 ## Results
 | ![teaser](/papers/images/structuring/teaser.png) |

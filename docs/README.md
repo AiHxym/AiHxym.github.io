@@ -22,10 +22,11 @@ email: yumeng[dot]xue[at]uni-konstanz[dot]de
 
 ## About Me
 
-Yumeng Xue is a final-year Ph.D. candidate in the [Visual Computing Group](https://www.cgmi.uni-konstanz.de/), Department of Computer and Information Science, University of Konstanz, expecting to graduate in March 2027. His supervisor is [Prof. Dr. Oliver Deussen](https://www.cgmi.uni-konstanz.de/en/persons/prof-dr-oliver-deussen/). In 2026 he was a visiting researcher at the [VIDI Lab](https://vidi.cs.ucdavis.edu/), University of California, Davis, hosted by [Prof. Kwan-Liu Ma](https://www.cs.ucdavis.edu/~ma/). He received his B.Eng. degree from [Taishan College](https://www.tsxt.sdu.edu.cn/), Shandong University in 2020, and his M.Sc. degree (with distinction) from the University of Konstanz in 2022. His research interests fall in the field of Visualization, Visual Analytics, Human-Computer Interaction, and AI-Assisted Interactive Systems.
+Yumeng Xue is a final-year Ph.D. candidate in the [Visual Computing Group](https://www.cgmi.uni-konstanz.de/), Department of Computer and Information Science, University of Konstanz, expecting to graduate in March 2027. His supervisor is [Prof. Dr. Oliver Deussen](https://www.cgmi.uni-konstanz.de/en/persons/prof-dr-oliver-deussen/). In 2026 he was a visiting researcher at the [VIDI Lab](https://vidi.cs.ucdavis.edu/), University of California, Davis, hosted by [Prof. Kwan-Liu Ma](https://www.cs.ucdavis.edu/~ma/). He received his B.Eng. degree from [Taishan College](https://www.tsxt.sdu.edu.cn/), Shandong University in 2020, and his M.Sc. degree (with distinction) from the University of Konstanz in 2022. He develops algorithms and interactive systems that reveal patterns and outliers in large-scale trajectory data. His current research asks how people can verify the work of multiple AI agents, using machine learning to flag unexpected changes in agent state and to generate visual explanations tailored to each user's task.
 
 ## News
-- __[August 2026]__ One paper, *Structuring Line Ensembles with Path-Integrated Fidelity and Structural Inconsistency Fields*, was accepted by IEEE TVCG (to appear in 2027).
+- __[December 2026]__ One paper, *ibUMAP: Coherent and Scalable Field Evaluation for UMAP Optimization*, was accepted by ICLR 2027.
+- __[August 2026]__ One paper, *Structuring Line Ensembles with Path-Integrated Fidelity and Structural Inconsistency Fields*, was accepted by IEEE VIS 2026.
 - __[August 2026]__ Finished the research visit at the VIDI Lab, UC Davis.
 - __[May 2026]__ Started a research visit at the VIDI Lab, UC Davis, hosted by Prof. Kwan-Liu Ma.
 - __[April 2026]__ One paper was published in IEEE TVCG and one in Information Visualization.
@@ -39,9 +40,14 @@ Yumeng Xue is a final-year Ph.D. candidate in the [Visual Computing Group](https
 
 ## Publications
 
+- *ibUMAP: Coherent and Scalable Field Evaluation for UMAP Optimization*<br>
+Bin Chen, **Yumeng Xue**<sup>†</sup>, Patrick Paetzold, Yunhai Wang, and Oliver Deussen<br>
+**International Conference on Learning Representations (ICLR)**, 2027. [[arXiv]](https://arxiv.org/abs/2610.01445)<br>
+†: Corresponding author
+
 - *Structuring Line Ensembles with Path-Integrated Fidelity and Structural Inconsistency Fields*<br>
 **Yumeng Xue**, Patrick Paetzold, Bin Chen, Yunhai Wang, Christophe Hurter, and Oliver Deussen<br>
-**IEEE Transactions on Visualization and Computer Graphics**, to appear, 2027. [[arXiv]](https://arxiv.org/abs/2607.25121) [[Page]](/projects/pubs/structuring)
+**IEEE Transactions on Visualization and Computer Graphics (Proc. VIS 2026)**, to appear, 2027. [[arXiv]](https://arxiv.org/abs/2607.25121) [[Code]](https://github.com/AiHxym/structuring-line-ensembles) [[Demo]](https://structuring-line-ensembles.vercel.app/) [[Page]](/projects/pubs/structuring)
 
 - *Enhancing Line Density Plots with Outlier Control and Bin-based Illumination*<br>
 **Yumeng Xue**, Bin Chen, Patrick Paetzold, Yunhai Wang, Christophe Hurter, and Oliver Deussen<br>
@@ -56,12 +62,12 @@ Patrick Paetzold, Rebecca Kehlbeck, **Yumeng Xue**, Bin Chen, Yunhai Wang, and O
 **IEEE Transactions on Visualization and Computer Graphics (Proc. VIS 2025)**, vol. 32, no. 1, pp. 276-286, 2026. [[Paper]](https://doi.org/10.1109/TVCG.2025.3633905)
 
 - *Exploring Large-scale Trajectory Data through 2D Time-space View*<br>
-**Yumeng Xue**, Patrick Paetzold, Yunhai Wang, and Oliver Deussen<br>
+**Yumeng Xue**, Patrick Paetzold, Bin Chen, Rebecca Kehlbeck, Yunhai Wang, and Oliver Deussen<br>
 **IEEE Visualization Conference (VIS) Posters**, 2024.
 
 - *Reducing Ambiguity in Line-based Density Plots by Image-space Colorization*<br>
 **Yumeng Xue**, Patrick Paetzold, Rebecca Kehlbeck, Bin Chen, Kin Chung Kwan, Yunhai Wang, and Oliver Deussen<br>
-**IEEE Transactions on Visualization and Computer Graphics (Proc. VIS 2023)**, vol. 30, no. 1, pp. 825-835, 2024. [[Paper]](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10297597) [[Suppl]](https://osf.io/jm5yz/) [[Page]](/projects/pubs/reducing)
+**IEEE Transactions on Visualization and Computer Graphics (Proc. VIS 2023)**, vol. 30, no. 1, pp. 825-835, 2024. [[Paper]](https://doi.org/10.1109/TVCG.2023.3327149) [[Suppl]](https://osf.io/jm5yz/) [[Page]](/projects/pubs/reducing)
 
 - *RectEuler: Visualizing Intersecting Sets using Rectangles*<br>
 Patrick Paetzold, Rebecca Kehlbeck, Hendrik Strobelt, **Yumeng Xue**, Sabine Storandt, and Oliver Deussen<br>
@@ -74,17 +80,18 @@ Rongzheng Bian, **Yumeng Xue**, Liang Zhou, Jian Zhang, Baoquan Chen, Daniel Wei
 - *CA2: Cyber Attacks Analytics*<br>
 Luyu Cheng*, Bairui Su*, **Yumeng Xue***, Xiaoyu Liu, and Yunhai Wang<br>
 **VAST Challenge Workshop, VIS 2020**, 2020. [[Paper]](https://arxiv.org/pdf/2308.06358.pdf) [[Solution]](https://visualdata.wustl.edu/varepository/VAST%20Challenge%202020/challenges/Mini-Challenge%201/entries/Shandong%20University/) [[Demo]](https://vast-2020.vercel.app/#/)<br>
-*: equal contributation
+*: equal contribution
 
 ## Manuscripts Under Review
 
 - *Passage Index for Interactive Sketch Queries over Dense Line Ensembles*<br>
 **Yumeng Xue**, Patrick Paetzold, Yunhai Wang, Christophe Hurter, Kwan-Liu Ma, and Oliver Deussen<br>
-Under review at **IEEE Transactions on Visualization and Computer Graphics**.
+Under review at **IEEE Transactions on Visualization and Computer Graphics**. [[Demo]](https://line-query.vercel.app/)
 
-- *ibUMAP: Coherent and Scalable Field Evaluation for UMAP Optimization*<br>
-Bin Chen, **Yumeng Xue**, Patrick Paetzold, Yunhai Wang, and Oliver Deussen<br>
-Under review at **ICLR 2027**. [[arXiv]](https://arxiv.org/abs/2610.01445)
+## Talks
+
+- __IEEE VIS 2026__, full-paper talk, *Structuring Line Ensembles with Path-Integrated Fidelity and Structural Inconsistency Fields*. [[Program]](https://ieeevis.org/year/2026/program/content/7054a665-8773-4ec6-8f55-9afe7b526870/)
+- __IEEE PacificVis 2026__, TVCG journal-track talk, *Enhancing Line Density Plots with Outlier Control and Bin-based Illumination*. [[Program]](https://pacificvis2026.github.io/full-program.html)
 
 ## Awards
 
@@ -95,8 +102,9 @@ Under review at **ICLR 2027**. [[arXiv]](https://arxiv.org/abs/2610.01445)
 ## Services
 
 - Reviewer for IEEE VIS 2026
+- Reviewer for IEEE Transactions on Visualization and Computer Graphics (TVCG) 2026
+- Reviewer for PacificVis 2023, 2026
 - Student Volunteer for IEEE VIS, 2023 - 2026
-- Reviewer for PacificVis (Journal Track) 2024
 - Reviewer for Computational Visual Media (CVM) 2021
 
 ## Teaching
@@ -108,12 +116,14 @@ Under review at **ICLR 2027**. [[arXiv]](https://arxiv.org/abs/2610.01445)
 
 ## Education
 
-- __University of Konstanz__, Ph.D. candidate in Computer Science, April 2022 - Expected March 2027
+- __University of Konstanz__, Ph.D. candidate in Computer Science, April 2022 - Expected March 2027<br>
+Dissertation: *Beyond Density: Image-Space Methods for Revealing and Querying Structure in Line Ensembles*
 - __University of Konstanz__, M.Sc. in Computer Science with distinction, April 2021 - March 2022
 - __Shandong University__, B.Eng. in Computer Science, Taishan College, September 2016 - June 2020
 
 ## Experiences
 
+- __Doctoral Researcher__, Visual Computing Group, University of Konstanz, April 2022 - Present
 - __Visiting Researcher__, VIDI Lab, University of California, Davis, May 2026 - August 2026
 - __Research Assistant__, University of Konstanz, October 2021 - March 2022
 - __Research Assistant__, Shandong University, July 2019 - March 2021
