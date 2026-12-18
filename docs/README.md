@@ -78,9 +78,8 @@ Rongzheng Bian, **Yumeng Xue**, Liang Zhou, Jian Zhang, Baoquan Chen, Daniel Wei
 **IEEE Transactions on Visualization and Computer Graphics (Proc. InfoVis 2020)**, vol. 27, no. 2, pp. 1558-1568, 2021. [[Paper]](https://arxiv.org/pdf/2009.03259.pdf) [[Page]](http://www.yunhaiwang.net/infoVis2020/SubspacePage/index.html)
 
 - *CA2: Cyber Attacks Analytics*<br>
-Luyu Cheng*, Bairui Su*, **Yumeng Xue***, Xiaoyu Liu, and Yunhai Wang<br>
-**VAST Challenge Workshop, VIS 2020**, 2020. [[Paper]](https://arxiv.org/pdf/2308.06358.pdf) [[Solution]](https://visualdata.wustl.edu/varepository/VAST%20Challenge%202020/challenges/Mini-Challenge%201/entries/Shandong%20University/) [[Demo]](https://vast-2020.vercel.app/#/)<br>
-*: equal contribution
+Luyu Cheng, Bairui Su, **Yumeng Xue**, Xiaoyu Liu, and Yunhai Wang<br>
+**VAST Challenge Workshop, VIS 2020**, 2020. [[Paper]](https://arxiv.org/pdf/2308.06358.pdf) [[Solution]](https://visualdata.wustl.edu/varepository/VAST%20Challenge%202020/challenges/Mini-Challenge%201/entries/Shandong%20University/) [[Demo]](https://vast-2020.vercel.app/#/)
 
 ## Manuscripts Under Review
 
