@@ -18,6 +18,9 @@
 #   - Hong Kong and Macao are merged into China.
 #   - France is trimmed to metropolitan France + Corsica, so overseas
 #     departments (French Guiana &c.) are not highlighted with the mainland.
+#   - France and Norway carry "-99" in Natural Earth's ISO_A2/ISO_A3 columns;
+#     they are filled in from the ISO_A2_EH/ISO_A3_EH columns, which the page
+#     needs in order to build the flag emoji from the two-letter code.
 #   - Islands under 400 km2 are dropped and geometry is simplified, to keep
 #     the file small; this is cosmetic only and changes no country's extent.
 #
@@ -46,6 +49,8 @@ npx --yes mapshaper -i "$TMP/chn/ne_10m_admin_0_countries_chn.shp" "$TMP/kosovo.
   -erase source=kosovo target=ne_10m_admin_0_countries_chn \
   -merge-layers 'target=*' force \
   -each 'if (SOVEREIGNT === "China") { NAME = "China"; ADM0_A3 = "CHN"; ISO_A2 = "CN"; ISO_A3 = "CHN"; CONTINENT = "Asia"; }' \
+  -each 'if (ISO_A2 === "-99" && ISO_A2_EH && ISO_A2_EH !== "-99") ISO_A2 = ISO_A2_EH;
+         if (ISO_A3 === "-99" && ISO_A3_EH && ISO_A3_EH !== "-99") ISO_A3 = ISO_A3_EH;' \
   -dissolve ADM0_A3 copy-fields=NAME,ISO_A2,ISO_A3,CONTINENT \
   -filter-islands min-area 400km2 remove-empty \
   -simplify visvalingam 5% keep-shapes \

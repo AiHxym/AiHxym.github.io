@@ -38,7 +38,8 @@
       <div v-if="visitedFeatures.length" class="wm-list">
         <div v-for="g in grouped" :key="g.name" class="wm-group">
           <h4>{{ g.name }} <small>{{ g.items.length }}</small></h4>
-          <p>{{ g.items.join(' · ') }}</p>
+          <p class="wm-names"><span v-for="it in g.items" :key="it.name" class="wm-name"><span
+            class="wm-flag" aria-hidden="true">{{ it.flag }}</span>{{ it.name }}</span></p>
         </div>
       </div>
 
@@ -140,13 +141,28 @@ export default {
       this.visitedFeatures.forEach(f => {
         const p = f.properties || {}
         const c = p.CONTINENT || 'Other'
-        ;(m[c] = m[c] || []).push(p.NAME)
+        ;(m[c] = m[c] || []).push({ name: p.NAME, flag: this.flag(p.ISO_A2) })
       })
-      return Object.keys(m).sort().map(name => ({ name, items: m[name].sort() }))
+      return Object.keys(m).sort().map(name => ({
+        name,
+        items: m[name].sort((a, b) => a.name.localeCompare(b.name))
+      }))
     }
   },
 
   methods: {
+    // ISO 3166-1 alpha-2 -> the pair of regional indicator symbols that
+    // renders as that country's flag. Returns '' for anything that is not a
+    // clean two-letter code, so a missing code just means no flag.
+    flag (iso2) {
+      const c = String(iso2 || '').trim().toUpperCase()
+      if (!/^[A-Z]{2}$/.test(c)) return ''
+      return String.fromCodePoint(
+        0x1F1E6 + c.charCodeAt(0) - 65,
+        0x1F1E6 + c.charCodeAt(1) - 65
+      )
+    },
+
     keysOf (p) {
       return [p.ADM0_A3, p.ISO_A3, p.ISO_A2, p.NAME]
         .filter(Boolean).map(v => String(v).toLowerCase())
@@ -309,6 +325,18 @@ export default {
       p
         margin 0
         line-height 1.5
+      .wm-names
+        line-height 1.75
+      .wm-name
+        display inline-block
+        margin-right 0.8rem
+        white-space nowrap
+      .wm-flag
+        margin-right 0.32rem
+        font-size 1.02em
+        // Keep flags on the emoji fonts that actually draw them; platforms
+        // without a glyph fall back to the two letter boxes.
+        font-family "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif
 
   .wm-warn
     margin-top 1rem
