@@ -16,8 +16,10 @@
 #     Taiwan and South Tibet are NOT affected -- they still come from the
 #     China POV geometry above.
 #   - Hong Kong and Macao are merged into China.
-#   - France is trimmed to metropolitan France + Corsica, so overseas
-#     departments (French Guiana &c.) are not highlighted with the mainland.
+#   - France is split: metropolitan France + Corsica stay as "France", and
+#     French Guiana becomes its own entry, so it is not highlighted together
+#     with the mainland. The small overseas island departments (Martinique,
+#     Guadeloupe, Reunion) are dropped along with the other small islands.
 #   - France and Norway carry "-99" in Natural Earth's ISO_A2/ISO_A3 columns;
 #     they are filled in from the ISO_A2_EH/ISO_A3_EH columns, which the page
 #     needs in order to build the flag emoji from the two-letter code.
@@ -57,28 +59,51 @@ npx --yes mapshaper -i "$TMP/chn/ne_10m_admin_0_countries_chn.shp" "$TMP/kosovo.
   -clean \
   -o format=geojson precision=0.01 "$TMP/world.json"
 
-# Keep only the metropolitan part of France (incl. Corsica).
+# Split France into metropolitan France and French Guiana.
 python3 -I - "$TMP/world.json" "$OUT" <<'ENDOFPY'
 import json, sys
 src, dst = sys.argv[1], sys.argv[2]
 d = json.load(open(src))
-BOX = (-6.0, 41.0, 10.0, 52.0)   # lon_min, lat_min, lon_max, lat_max
 
-def keep(poly):
-    xs = [c[0] for c in poly[0]]; ys = [c[1] for c in poly[0]]
-    cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
-    return BOX[0] <= cx <= BOX[2] and BOX[1] <= cy <= BOX[3]
+BOX_FR  = (-6.0, 41.0, 10.0, 52.0)   # metropolitan France + Corsica
+BOX_GUF = (-55.0,  1.0, -51.0, 7.0)  # French Guiana
 
-for f in d['features']:
+def centroid(poly):
+    xs = [c[0] for c in poly[0]]
+    ys = [c[1] for c in poly[0]]
+    return sum(xs) / len(xs), sum(ys) / len(ys)
+
+def inside(c, box):
+    return box[0] <= c[0] <= box[2] and box[1] <= c[1] <= box[3]
+
+for i, f in enumerate(d['features']):
     if (f.get('properties') or {}).get('ADM0_A3') != 'FRA':
         continue
     g = f['geometry']
     polys = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
-    kept = [p for p in polys if keep(p)]
-    if not kept:
+    metro, guf = [], []
+    for poly in polys:
+        c = centroid(poly)
+        if inside(c, BOX_FR):
+            metro.append(poly)
+        elif inside(c, BOX_GUF):
+            guf.append(poly)
+    if not metro:
         raise SystemExit('France: metropolitan polygons not found')
-    f['geometry'] = {'type': 'MultiPolygon', 'coordinates': kept}
-    print('France: kept %d of %d polygons' % (len(kept), len(polys)))
+    if not guf:
+        raise SystemExit('France: French Guiana polygon not found')
+    f['geometry'] = {'type': 'MultiPolygon', 'coordinates': metro}
+    d['features'].insert(i + 1, {
+        'type': 'Feature',
+        'properties': {
+            'NAME': 'French Guiana', 'ADM0_A3': 'GUF',
+            'ISO_A2': 'GF', 'ISO_A3': 'GUF', 'CONTINENT': 'South America',
+        },
+        'geometry': {'type': 'MultiPolygon', 'coordinates': guf},
+    })
+    print('France: %d metropolitan polygons, %d for French Guiana, %d dropped'
+          % (len(metro), len(guf), len(polys) - len(metro) - len(guf)))
+    break
 
 json.dump(d, open(dst, 'w'), separators=(',', ':'))
 print('wrote %s (%d features)' % (dst, len(d['features'])))
