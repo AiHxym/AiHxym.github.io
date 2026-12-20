@@ -1,0 +1,279 @@
+<template>
+  <div class="world-map">
+
+    <div v-if="error" class="wm-error">
+      Map data could not be loaded, so the map is not shown.
+    </div>
+
+    <template v-else>
+      <div class="wm-stats">
+        <div class="wm-stat"><b>{{ visitedFeatures.length }}</b><span>countries &amp; regions</span></div>
+        <div class="wm-stat"><b>{{ continentCount }}</b><span>continents</span></div>
+        <div class="wm-stat"><b>{{ percent }}%</b><span>of the world</span></div>
+      </div>
+
+      <div class="wm-canvas" @mouseleave="hover = null">
+        <svg :viewBox="`0 0 ${W} ${H}`" preserveAspectRatio="xMidYMid meet" role="img"
+             aria-label="World map highlighting the countries and regions I have visited">
+          <rect class="wm-ocean" x="0" y="0" :width="W" :height="H" />
+          <path v-for="f in shapes" :key="f.key" :d="f.d"
+                :class="['wm-country', { 'is-visited': f.visited }]"
+                @mousemove="onMove($event, f)" @mouseenter="hover = f" />
+        </svg>
+        <div v-if="hover" class="wm-tip" :style="{ left: tip.x + 'px', top: tip.y + 'px' }">
+          {{ hover.name }}<em v-if="!hover.visited"> — not yet</em>
+        </div>
+      </div>
+
+      <div class="wm-legend">
+        <span><i class="sw is-visited"></i>Visited</span>
+        <span><i class="sw"></i>Not yet</span>
+      </div>
+
+      <div v-if="visitedFeatures.length" class="wm-list">
+        <div v-for="g in grouped" :key="g.name" class="wm-group">
+          <h4>{{ g.name }} <small>{{ g.items.length }}</small></h4>
+          <p>{{ g.items.join(' · ') }}</p>
+        </div>
+      </div>
+
+      <p v-if="unmatched.length" class="wm-warn">
+        Not found in the map data: {{ unmatched.join(', ') }}
+      </p>
+    </template>
+
+  </div>
+</template>
+
+<script>
+// Equirectangular projection. The latitude window trims most of Antarctica
+// and empty ocean so the inhabited world fills the frame.
+const LON_MIN = -180, LON_MAX = 180, LAT_MAX = 84, LAT_MIN = -58
+const W = 1000
+const H = Math.round(W * (LAT_MAX - LAT_MIN) / (LON_MAX - LON_MIN))
+
+export default {
+  props: {
+    codes: { type: Array, default: () => [] }
+  },
+
+  data () {
+    return { features: [], hover: null, tip: { x: 0, y: 0 }, error: false, W, H }
+  },
+
+  mounted () {
+    fetch(this.$withBase('/maps/world-cn.json'))
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json() })
+      .then(d => { this.features = d.features || [] })
+      .catch(() => { this.error = true })
+  },
+
+  computed: {
+    // Accepts ISO codes or plain names, case-insensitively.
+    wanted () {
+      return (this.codes || []).map(c => String(c).trim().toLowerCase()).filter(Boolean)
+    },
+
+    shapes () {
+      const out = []
+      this.features.forEach((f, i) => {
+        const d = this.toPath(f.geometry)
+        if (!d) return
+        const p = f.properties || {}
+        out.push({
+          key: (p.ADM0_A3 || p.NAME || i) + '-' + i,
+          name: p.NAME || 'Unknown',
+          visited: this.matches(p),
+          d
+        })
+      })
+      // Draw visited shapes last so their outline is never overdrawn.
+      return out.sort((a, b) => (a.visited === b.visited ? 0 : a.visited ? 1 : -1))
+    },
+
+    visitedFeatures () {
+      return this.features.filter(f => this.matches(f.properties || {}))
+    },
+
+    unmatched () {
+      const hit = new Set()
+      this.features.forEach(f => {
+        const p = f.properties || {}
+        this.keysOf(p).forEach(k => { if (this.wanted.includes(k)) hit.add(k) })
+      })
+      const missing = this.wanted.filter(w => !hit.has(w))
+      return [...new Set(missing)]
+    },
+
+    continentCount () {
+      return new Set(this.visitedFeatures.map(f => (f.properties || {}).CONTINENT).filter(Boolean)).size
+    },
+
+    percent () {
+      if (!this.features.length) return 0
+      return Math.round(this.visitedFeatures.length / this.features.length * 100)
+    },
+
+    grouped () {
+      const m = {}
+      this.visitedFeatures.forEach(f => {
+        const p = f.properties || {}
+        const c = p.CONTINENT || 'Other'
+        ;(m[c] = m[c] || []).push(p.NAME)
+      })
+      return Object.keys(m).sort().map(name => ({ name, items: m[name].sort() }))
+    }
+  },
+
+  methods: {
+    keysOf (p) {
+      return [p.ADM0_A3, p.ISO_A3, p.ISO_A2, p.NAME]
+        .filter(Boolean).map(v => String(v).toLowerCase())
+    },
+
+    matches (p) {
+      return this.keysOf(p).some(k => this.wanted.includes(k))
+    },
+
+    toPath (g) {
+      if (!g) return ''
+      const polys = g.type === 'Polygon' ? [g.coordinates]
+        : g.type === 'MultiPolygon' ? g.coordinates : []
+      let d = ''
+      for (const poly of polys) {
+        for (const ring of poly) {
+          if (!ring || ring.length < 3) continue
+          for (let i = 0; i < ring.length; i++) {
+            const x = (ring[i][0] - LON_MIN) / (LON_MAX - LON_MIN) * W
+            const y = (LAT_MAX - ring[i][1]) / (LAT_MAX - LAT_MIN) * H
+            d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1)
+          }
+          d += 'Z'
+        }
+      }
+      return d
+    },
+
+    onMove (e, f) {
+      const box = this.$el.querySelector('.wm-canvas').getBoundingClientRect()
+      this.hover = f
+      this.tip = { x: e.clientX - box.left + 14, y: e.clientY - box.top + 14 }
+    }
+  }
+}
+</script>
+
+<style lang="stylus">
+.world-map
+  margin 1.2rem 0
+
+  .wm-stats
+    display flex
+    flex-wrap wrap
+    gap 2.2rem
+    margin-bottom 1rem
+    .wm-stat
+      display flex
+      flex-direction column
+      b
+        font-size 1.9rem
+        line-height 1.1
+        color #0984e3
+      span
+        font-size 0.78rem
+        text-transform uppercase
+        letter-spacing 0.06em
+        color #8a94a0
+
+  .wm-canvas
+    position relative
+    border 1px solid #e6eaef
+    border-radius 0.5rem
+    overflow hidden
+    background #f6f9fc
+    svg
+      display block
+      width 100%
+      height auto
+    .wm-ocean
+      fill #f2f7fb
+    .wm-country
+      fill #dde3ea
+      stroke #ffffff
+      stroke-width 0.5
+      vector-effect non-scaling-stroke
+      transition fill .12s ease
+      &:hover
+        fill #c3ccd6
+      &.is-visited
+        fill #0984e3
+        &:hover
+          fill #0b6fbe
+
+  .wm-tip
+    position absolute
+    pointer-events none
+    background rgba(32, 41, 51, 0.93)
+    color #fff
+    font-size 0.8rem
+    padding 0.2rem 0.5rem
+    border-radius 0.25rem
+    white-space nowrap
+    transform translateZ(0)
+    em
+      font-style normal
+      opacity 0.6
+
+  .wm-legend
+    display flex
+    gap 1.2rem
+    margin-top 0.6rem
+    font-size 0.82rem
+    color #6b7682
+    .sw
+      display inline-block
+      width 0.75rem
+      height 0.75rem
+      border-radius 0.15rem
+      background #dde3ea
+      margin-right 0.35rem
+      vertical-align -1px
+      &.is-visited
+        background #0984e3
+
+  .wm-list
+    margin-top 1.4rem
+    display grid
+    grid-template-columns repeat(auto-fit, minmax(230px, 1fr))
+    gap 0.6rem 1.6rem
+    .wm-group
+      h4
+        margin 0 0 0.2rem
+        font-size 0.8rem
+        text-transform uppercase
+        letter-spacing 0.06em
+        color #8a94a0
+        small
+          color #c2c9d1
+          font-weight 400
+      p
+        margin 0
+        line-height 1.5
+
+  .wm-warn
+    margin-top 1rem
+    font-size 0.82rem
+    color #b5651d
+
+  .wm-error
+    padding 1.2rem
+    border 1px dashed #d9e0e7
+    border-radius 0.5rem
+    color #8a94a0
+
+@media (max-width: 719px)
+  .world-map .wm-stats
+    gap 1.4rem
+    .wm-stat b
+      font-size 1.5rem
+</style>

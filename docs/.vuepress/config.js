@@ -19,6 +19,12 @@ module.exports = {
     lastUpdated: 'Last Updated'
   },
 
+  plugins: [
+    // Whitelist for the built-in search box. The negative lookahead keeps
+    // /interests/ out of the suggestions; it is reachable only by URL.
+    ['@vuepress/search', { test: ['^(?!/interests/)'] }]
+  ],
+
   markdown: {
     // options for markdown-it-anchor
     anchor: { permalink: false },
