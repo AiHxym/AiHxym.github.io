@@ -46,11 +46,23 @@
 </template>
 
 <script>
-// Equirectangular projection. The latitude window trims most of Antarctica
-// and empty ocean so the inhabited world fills the frame.
+// Miller cylindrical projection: y = 1.25 * ln(tan(45 deg + 0.4 * lat)).
+// Equirectangular squashes the higher latitudes, which is where most of the
+// marked countries are; Miller stretches them back out without blowing up
+// Greenland and Russia the way Mercator does. The latitude window trims most
+// of Antarctica and empty ocean so the inhabited world fills the frame.
 const LON_MIN = -180, LON_MAX = 180, LAT_MAX = 84, LAT_MIN = -58
 const W = 1000
-const H = Math.round(W * (LAT_MAX - LAT_MIN) / (LON_MAX - LON_MIN))
+
+function millerY (lat) {
+  const phi = Math.max(-89, Math.min(89, lat)) * Math.PI / 180
+  return 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * phi))
+}
+
+const Y_TOP = millerY(LAT_MAX)
+const Y_BOT = millerY(LAT_MIN)
+// Keep x and y to the same scale: x spans 2*PI radians across the full width.
+const H = Math.round(W * (Y_TOP - Y_BOT) / (2 * Math.PI))
 
 export default {
   props: {
@@ -145,7 +157,7 @@ export default {
           if (!ring || ring.length < 3) continue
           for (let i = 0; i < ring.length; i++) {
             const x = (ring[i][0] - LON_MIN) / (LON_MAX - LON_MIN) * W
-            const y = (LAT_MAX - ring[i][1]) / (LAT_MAX - LAT_MIN) * H
+            const y = (Y_TOP - millerY(ring[i][1])) / (Y_TOP - Y_BOT) * H
             d += (i === 0 ? 'M' : 'L') + x.toFixed(1) + ' ' + y.toFixed(1)
           }
           d += 'Z'
