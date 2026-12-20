@@ -46,6 +46,7 @@ visited:
   - SGP   # Singapore
   - IDN   # Indonesia
   - SAU   # Saudi Arabia
+  - QAT   # Qatar
   - TUR   # Turkey
   - GEO   # Georgia
   # ── Africa ──────────────────────────────────────────────
