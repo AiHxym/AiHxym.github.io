@@ -1,0 +1,64 @@
+#!/bin/sh
+# Rebuilds docs/.vuepress/public/maps/world-cn.json, the basemap for /interests/.
+#
+# Source: Natural Earth 1:10m Admin 0 "Countries (China POV)" —
+#   ne_10m_admin_0_countries_chn
+# This is Natural Earth's own China point-of-view release: disputed boundaries
+# are already drawn according to China's position, so Taiwan is part of the
+# China polygon (there is no separate Taiwan entity), South Tibet and Aksai
+# Chin fall inside China, and Kosovo is part of Serbia. No boundary is edited
+# by hand here. The nine-dash line is deliberately not drawn.
+#
+# Processing:
+#   - Hong Kong and Macao are merged into China.
+#   - France is trimmed to metropolitan France + Corsica, so overseas
+#     departments (French Guiana &c.) are not highlighted with the mainland.
+#   - Islands under 400 km2 are dropped and geometry is simplified, to keep
+#     the file small; this is cosmetic only and changes no country's extent.
+#
+# Requires: curl, unzip, npx (mapshaper), python3.
+set -e
+
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+OUT="$ROOT/docs/.vuepress/public/maps/world-cn.json"
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+
+URL=https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries_chn.zip
+curl -sL --max-time 300 -o "$TMP/ne.zip" "$URL"
+unzip -oq "$TMP/ne.zip" -d "$TMP/shp"
+
+npx --yes mapshaper "$TMP/shp/ne_10m_admin_0_countries_chn.shp" \
+  -each 'if (SOVEREIGNT === "China") { NAME = "China"; ADM0_A3 = "CHN"; ISO_A2 = "CN"; ISO_A3 = "CHN"; CONTINENT = "Asia"; }' \
+  -dissolve ADM0_A3 copy-fields=NAME,ISO_A2,ISO_A3,CONTINENT \
+  -filter-islands min-area 400km2 remove-empty \
+  -simplify visvalingam 5% keep-shapes \
+  -clean \
+  -o format=geojson precision=0.01 "$TMP/world.json"
+
+# Keep only the metropolitan part of France (incl. Corsica).
+python3 -I - "$TMP/world.json" "$OUT" <<'ENDOFPY'
+import json, sys
+src, dst = sys.argv[1], sys.argv[2]
+d = json.load(open(src))
+BOX = (-6.0, 41.0, 10.0, 52.0)   # lon_min, lat_min, lon_max, lat_max
+
+def keep(poly):
+    xs = [c[0] for c in poly[0]]; ys = [c[1] for c in poly[0]]
+    cx, cy = sum(xs) / len(xs), sum(ys) / len(ys)
+    return BOX[0] <= cx <= BOX[2] and BOX[1] <= cy <= BOX[3]
+
+for f in d['features']:
+    if (f.get('properties') or {}).get('ADM0_A3') != 'FRA':
+        continue
+    g = f['geometry']
+    polys = [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
+    kept = [p for p in polys if keep(p)]
+    if not kept:
+        raise SystemExit('France: metropolitan polygons not found')
+    f['geometry'] = {'type': 'MultiPolygon', 'coordinates': kept}
+    print('France: kept %d of %d polygons' % (len(kept), len(polys)))
+
+json.dump(d, open(dst, 'w'), separators=(',', ':'))
+print('wrote %s (%d features)' % (dst, len(d['features'])))
+ENDOFPY

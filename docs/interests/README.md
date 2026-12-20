@@ -12,18 +12,55 @@ meta:
 #  改完这个列表就行，其它地方不用动。
 # ─────────────────────────────────────────────────────────────────────────
 visited:
-  - CHN   # China
-  - DEU   # Germany
-  - USA   # United States
-  - SGP   # Singapore
+  # ── Europe ──────────────────────────────────────────────
+  - GBR   # United Kingdom
   - FRA   # France
+  - DEU   # Germany
+  - NLD   # Netherlands
+  - CHE   # Switzerland
+  - AUT   # Austria
+  - LIE   # Liechtenstein
+  - ITA   # Italy
+  - VAT   # Vatican City
+  - MCO   # Monaco
+  - ESP   # Spain
+  - PRT   # Portugal
+  - ISL   # Iceland
+  - NOR   # Norway (includes Svalbard)
+  - SWE   # Sweden
+  - DNK   # Denmark
+  - POL   # Poland
+  - CZE   # Czechia
+  - SVK   # Slovakia
+  - HUN   # Hungary
+  - HRV   # Croatia
+  - BIH   # Bosnia and Herzegovina
+  - SRB   # Serbia (Kosovo is part of Serbia in this basemap)
+  - ALB   # Albania
+  - MKD   # North Macedonia
+  # ── Asia ────────────────────────────────────────────────
+  - CHN   # China
+  - THA   # Thailand
+  - MYS   # Malaysia
+  - SGP   # Singapore
+  - IDN   # Indonesia
+  - SAU   # Saudi Arabia
+  - TUR   # Turkey
+  - GEO   # Georgia
+  # ── Africa ──────────────────────────────────────────────
+  - EGY   # Egypt
+  # ── Americas ────────────────────────────────────────────
+  - USA   # United States
+  # ── Oceania ─────────────────────────────────────────────
+  - AUS   # Australia
+  - NZL   # New Zealand
+  - FJI   # Fiji
 ---
 
 # Interests
 
-Outside of research I spend most of my time travelling, and taking far too many
-photographs along the way. The map below marks the countries and regions I have
-set foot in so far.
+Conferences, research visits and holidays have taken me to a fair number of
+places. The map below marks the countries and regions I have set foot in so far.
 
 ## Places I've Been
 
