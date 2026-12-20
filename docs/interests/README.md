@@ -35,7 +35,8 @@ visited:
   - HUN   # Hungary
   - HRV   # Croatia
   - BIH   # Bosnia and Herzegovina
-  - SRB   # Serbia (Kosovo is part of Serbia in this basemap)
+  - SRB   # Serbia
+  - XKX   # Kosovo
   - ALB   # Albania
   - MKD   # North Macedonia
   # ── Asia ────────────────────────────────────────────────

@@ -1,15 +1,20 @@
 #!/bin/sh
 # Rebuilds docs/.vuepress/public/maps/world-cn.json, the basemap for /interests/.
 #
-# Source: Natural Earth 1:10m Admin 0 "Countries (China POV)" —
+# Base source: Natural Earth 1:10m Admin 0 "Countries (China POV)" —
 #   ne_10m_admin_0_countries_chn
 # This is Natural Earth's own China point-of-view release: disputed boundaries
 # are already drawn according to China's position, so Taiwan is part of the
-# China polygon (there is no separate Taiwan entity), South Tibet and Aksai
-# Chin fall inside China, and Kosovo is part of Serbia. No boundary is edited
-# by hand here. The nine-dash line is deliberately not drawn.
+# China polygon (there is no separate Taiwan entity) and South Tibet and Aksai
+# Chin fall inside China. No boundary is edited by hand here, and the
+# nine-dash line is deliberately not drawn.
 #
 # Processing:
+#   - Kosovo is spliced in from the standard Natural Earth release as its own
+#     country, and erased from Serbia. The China POV release merges it into
+#     Serbia; this is the one place where we deviate from it, by choice.
+#     Taiwan and South Tibet are NOT affected -- they still come from the
+#     China POV geometry above.
 #   - Hong Kong and Macao are merged into China.
 #   - France is trimmed to metropolitan France + Corsica, so overseas
 #     departments (French Guiana &c.) are not highlighted with the mainland.
@@ -24,11 +29,22 @@ OUT="$ROOT/docs/.vuepress/public/maps/world-cn.json"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
-URL=https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries_chn.zip
-curl -sL --max-time 300 -o "$TMP/ne.zip" "$URL"
-unzip -oq "$TMP/ne.zip" -d "$TMP/shp"
+BASE=https://naciscdn.org/naturalearth/10m/cultural
+curl -sL --max-time 300 -o "$TMP/chn.zip" "$BASE/ne_10m_admin_0_countries_chn.zip"
+curl -sL --max-time 300 -o "$TMP/std.zip" "$BASE/ne_10m_admin_0_countries.zip"
+unzip -oq "$TMP/chn.zip" -d "$TMP/chn"
+unzip -oq "$TMP/std.zip" -d "$TMP/std"
 
-npx --yes mapshaper "$TMP/shp/ne_10m_admin_0_countries_chn.shp" \
+# Kosovo, from the standard release. ISO codes are unassigned there (-99).
+npx --yes mapshaper "$TMP/std/ne_10m_admin_0_countries.shp" \
+  -filter 'ADM0_A3 === "KOS"' \
+  -filter-fields NAME,ADM0_A3,ISO_A2,ISO_A3,CONTINENT,SOVEREIGNT \
+  -each 'NAME="Kosovo"; ADM0_A3="KOS"; ISO_A2="XK"; ISO_A3="XKX"; CONTINENT="Europe"; SOVEREIGNT="Kosovo"' \
+  -o "$TMP/kosovo.json"
+
+npx --yes mapshaper -i "$TMP/chn/ne_10m_admin_0_countries_chn.shp" "$TMP/kosovo.json" combine-files \
+  -erase source=kosovo target=ne_10m_admin_0_countries_chn \
+  -merge-layers 'target=*' force \
   -each 'if (SOVEREIGNT === "China") { NAME = "China"; ADM0_A3 = "CHN"; ISO_A2 = "CN"; ISO_A3 = "CHN"; CONTINENT = "Asia"; }' \
   -dissolve ADM0_A3 copy-fields=NAME,ISO_A2,ISO_A3,CONTINENT \
   -filter-islands min-area 400km2 remove-empty \
