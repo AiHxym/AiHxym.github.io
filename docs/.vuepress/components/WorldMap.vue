@@ -12,15 +12,20 @@
         <div class="wm-stat"><b>{{ percent }}%</b><span>of the world</span></div>
       </div>
 
-      <div class="wm-canvas" @mouseleave="hover = null">
+      <div class="wm-canvas" ref="canvas" @mouseleave="hover = null">
         <svg :viewBox="`0 0 ${W} ${H}`" preserveAspectRatio="xMidYMid meet" role="img"
              aria-label="World map highlighting the countries and regions I have visited">
-          <rect class="wm-ocean" x="0" y="0" :width="W" :height="H" />
+          <!-- Clears the label when the cursor is over open water: the
+               country paths sit above this rect, so it only sees the gaps. -->
+          <rect class="wm-ocean" x="0" y="0" :width="W" :height="H"
+                @mousemove="hover = null" />
           <path v-for="f in shapes" :key="f.key" :d="f.d"
                 :class="['wm-country', { 'is-visited': f.visited }]"
-                @mousemove="onMove($event, f)" @mouseenter="hover = f" />
+                @mousemove="onMove($event, f)" />
         </svg>
-        <div v-if="hover" class="wm-tip" :style="{ left: tip.x + 'px', top: tip.y + 'px' }">
+        <div v-if="hover" ref="tip" class="wm-tip"
+             :style="{ left: tip.x + 'px', top: tip.y + 'px',
+                       visibility: tip.ready ? 'visible' : 'hidden' }">
           {{ hover.name }}<em v-if="!hover.visited"> — not yet</em>
         </div>
       </div>
@@ -70,7 +75,11 @@ export default {
   },
 
   data () {
-    return { features: [], hover: null, tip: { x: 0, y: 0 }, error: false, W, H }
+    return {
+      features: [], hover: null, error: false, W, H,
+      cursor: { x: 0, y: 0 },
+      tip: { x: 0, y: 0, ready: false }
+    }
   },
 
   mounted () {
@@ -167,9 +176,38 @@ export default {
     },
 
     onMove (e, f) {
-      const box = this.$el.querySelector('.wm-canvas').getBoundingClientRect()
+      const box = this.$refs.canvas
+      if (!box) return
+      const r = box.getBoundingClientRect()
+      this.cursor = { x: e.clientX - r.left, y: e.clientY - r.top }
+      // Only hide while re-measuring when the label itself changes, so that
+      // moving within one country does not make the tooltip flicker.
+      if (!this.hover || this.hover.key !== f.key) this.tip.ready = false
       this.hover = f
-      this.tip = { x: e.clientX - box.left + 14, y: e.clientY - box.top + 14 }
+      this.$nextTick(this.placeTip)
+    },
+
+    // Keep the tooltip inside the map frame: it is clipped by the frame's
+    // overflow, so near an edge it flips to the other side of the cursor
+    // and is then clamped. Without this, countries at the right edge
+    // (Fiji, New Zealand) showed no readable label at all.
+    placeTip () {
+      const box = this.$refs.canvas
+      const tip = this.$refs.tip
+      if (!box || !tip) return
+      const GAP = 14, PAD = 6
+      const bw = box.clientWidth, bh = box.clientHeight
+      const tw = tip.offsetWidth, th = tip.offsetHeight
+
+      let x = this.cursor.x + GAP
+      if (x + tw > bw - PAD) x = this.cursor.x - GAP - tw
+      x = Math.max(PAD, Math.min(x, bw - tw - PAD))
+
+      let y = this.cursor.y + GAP
+      if (y + th > bh - PAD) y = this.cursor.y - GAP - th
+      y = Math.max(PAD, Math.min(y, bh - th - PAD))
+
+      this.tip = { x, y, ready: true }
     }
   }
 }
