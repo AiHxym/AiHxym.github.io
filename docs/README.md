@@ -87,11 +87,6 @@ Luyu Cheng, Bairui Su, **Yumeng Xue**, Xiaoyu Liu, and Yunhai Wang<br>
 **Yumeng Xue**, Patrick Paetzold, Yunhai Wang, Christophe Hurter, Kwan-Liu Ma, and Oliver Deussen<br>
 Under review at **IEEE Transactions on Visualization and Computer Graphics**. [[Demo]](https://line-query.vercel.app/)
 
-## Talks
-
-- __IEEE VIS 2026__, full-paper talk, *Structuring Line Ensembles with Path-Integrated Fidelity and Structural Inconsistency Fields*. [[Program]](https://ieeevis.org/year/2026/program/content/7054a665-8773-4ec6-8f55-9afe7b526870/)
-- __IEEE PacificVis 2026__, TVCG journal-track talk, *Enhancing Line Density Plots with Outlier Control and Bin-based Illumination*. [[Program]](https://pacificvis2026.github.io/full-program.html)
-
 ## Awards
 
 - 2020, Mini-Challenge 1 Honorable Mention: Streamlined Analysis Process, VAST Challenge, IEEE VIS 2020

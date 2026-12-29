@@ -18,8 +18,7 @@ When visualizing large-scale line ensembles, trajectory continuity and visual sc
 ## Materials
 **Preprint**: <a href="https://arxiv.org/abs/2607.25121" target="_blank">arXiv:2607.25121</a> <br>
 **Online Demo**: <a href="https://structuring-line-ensembles.vercel.app/" target="_blank">structuring-line-ensembles.vercel.app</a> <br>
-**Source Code**: <a href="https://github.com/AiHxym/structuring-line-ensembles" target="_blank">github.com/AiHxym/structuring-line-ensembles</a> <br>
-**Talk**: <a href="https://ieeevis.org/year/2026/program/content/7054a665-8773-4ec6-8f55-9afe7b526870/" target="_blank">IEEE VIS 2026 program</a>
+**Source Code**: <a href="https://github.com/AiHxym/structuring-line-ensembles" target="_blank">github.com/AiHxym/structuring-line-ensembles</a>
 
 ## Results
 | ![teaser](/papers/images/structuring/teaser.png) |
