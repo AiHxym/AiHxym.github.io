@@ -3,7 +3,7 @@ pageClass: home-page
 # some data for the components
 
 name: Yumeng Xue
-profile: /profile.jpeg
+# profile: /profile.jpeg   # 照片暂时移除；把这行前面的 # 去掉即可恢复
 
 socials:
   - title: github
@@ -160,7 +160,18 @@ Dissertation: *Beyond Density: Image-Space Methods for Revealing and Querying St
 </ProjectCard> -->
 
 <br><br><br><br><br>
-<center ><script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=aLaUuMErFy70_G1Y9cF3-HZRzQ98jeCtLTKuu2fZPzs&cl=ffffff&w=250"></script></center>
+<!-- 访客地图 ——————————————————————————————————————————————
+  原来这里是 ClustrMaps 的脚本，clustrmaps.com 已把域名指向 127.0.0.1，
+  服务关停，对所有访客都加载失败，故移除。
+
+  ClustrMaps 现已更名为 MapMyVisitors（同一套后端）。在
+  https://mapmyvisitors.com 拿到新的 widget 代码后，把下面这段取消注释，
+  并把 <你的map code> 换成代码里 d= 后面那串字符。
+
+  <center><a href="https://mapmyvisitors.com/web/<你的短码>" title="Visitor map">
+    <img src="https://mapmyvisitors.com/map.png?d=<你的map code>&cl=ffffff&w=250" alt="Visitor map" />
+  </a></center>
+—————————————————————————————————————————————————————————— -->
 
 <!-- Custom style for this page -->
 
