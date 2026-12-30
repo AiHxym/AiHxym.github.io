@@ -41,13 +41,29 @@ jobs:
         run: yarn install --frozen-lockfile
 
       - name: Refresh visitor stats
-        # A failure here must not block the deploy: the site would simply go
-        # out with the counts already committed to the repository. The step
-        # still shows up red, so a broken token does not pass unnoticed.
-        continue-on-error: true
+        # A failure here must not block the deploy -- the site goes out with
+        # the counts committed to the repository instead. It must still be
+        # loud, though: continue-on-error would report the step as a success
+        # through the API, and a dead API key could then go unnoticed for
+        # months. Swallowing the exit code by hand and writing an ::error::
+        # annotation keeps the deploy green while putting the failure at the
+        # top of the run page and in the job summary.
         env:
           GOATCOUNTER_API_KEY: ${{ secrets.GOATCOUNTER_API_KEY }}
-        run: sh scripts/fetch-visitor-stats.sh
+        run: |
+          if [ -z "$GOATCOUNTER_API_KEY" ]; then
+            echo "::warning title=Visitor stats::GOATCOUNTER_API_KEY is not set, so /visitors/ keeps the counts committed to the repository."
+            echo '> [!WARNING]' >> "$GITHUB_STEP_SUMMARY"
+            echo '> `GOATCOUNTER_API_KEY` is not set -- visitor counts were not refreshed.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if sh scripts/fetch-visitor-stats.sh; then
+            echo 'Visitor counts refreshed.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error title=Visitor stats::Could not fetch from GoatCounter; deploying the counts committed to the repository instead."
+            echo '> [!CAUTION]' >> "$GITHUB_STEP_SUMMARY"
+            echo '> Could not reach the GoatCounter API -- check that the key is still valid.' >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Build
         # VuePress 1 is built on webpack 4, which uses a hash function that
