@@ -94,19 +94,3 @@ jobs:
           git push -f -q \
             "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
             HEAD:gh-pages
-
-      - name: Commit refreshed stats
-        # Keeps the copy in the repository in step with what was just
-        # deployed, so a local build does not fall back to stale numbers.
-        # Pushes made with GITHUB_TOKEN do not start another run, so this
-        # cannot loop.
-        run: |
-          if git diff --quiet -- docs/.vuepress/public/data/visitors.json; then
-            echo 'visitor stats unchanged'
-            exit 0
-          fi
-          git config user.name  'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/.vuepress/public/data/visitors.json
-          git commit -q -m 'Update visitor stats'
-          git push -q
