@@ -29,6 +29,12 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
 
+    # GOATCOUNTER_API_KEY is stored as a secret on the github-pages
+    # environment rather than on the repository, so the job has to claim that
+    # environment in order to read it. The environment allows main to deploy
+    # and gates nothing behind a review, so this does not hold the job up.
+    environment: github-pages
+
     steps:
       - uses: actions/checkout@v7
 
