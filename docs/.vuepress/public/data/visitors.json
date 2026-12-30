@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-30T04:49:44Z",
+ "updated": "2026-12-30T05:48:01Z",
  "range": {
   "start": "2026-12-30",
   "end": "2026-12-30"
  },
- "total": 6,
+ "total": 7,
  "countries": [
-  {
-   "code": "DE",
-   "name": "Germany",
-   "count": 3
-  },
   {
    "code": "US",
    "name": "United States",
+   "count": 4
+  },
+  {
+   "code": "DE",
+   "name": "Germany",
    "count": 3
   }
  ]
