@@ -1,7 +1,18 @@
 module.exports = {
   title: "Yumeng Xue's Homepage",
   description: "Yumeng Xue's Homepage.",
-  head: [["link", { rel: "icon", href: `/logo.png` }]],
+  head: [
+    ["link", { rel: "icon", href: `/logo.png` }],
+    // GoatCounter: no cookies, no personal data, ~3.5KB.
+    [
+      "script",
+      {
+        "data-goatcounter": "https://yumeng-xue.goatcounter.com/count",
+        async: true,
+        src: "//gc.zgo.at/count.js"
+      }
+    ]
+  ],
   base: "/",
   dest: "./dist",
 
