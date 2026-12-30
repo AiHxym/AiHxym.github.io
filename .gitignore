@@ -6,3 +6,6 @@ vuepress
 TODOs.md
 dist
 deploy
+# local secrets (never commit)
+.env
+.env.local

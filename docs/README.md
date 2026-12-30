@@ -155,7 +155,7 @@ Dissertation: *Beyond Density: Image-Space Methods for Revealing and Querying St
 </ProjectCard> -->
 
 <br><br><br><br><br>
-<VisitorMap />
+
 
 <!-- Custom style for this page -->
 
