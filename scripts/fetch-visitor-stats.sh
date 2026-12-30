@@ -15,15 +15,20 @@ SITE="https://yumeng-xue.goatcounter.com"
 OUT="$ROOT/docs/.vuepress/public/data/visitors.json"
 ENVFILE="$ROOT/.env.local"
 
-if [ ! -f "$ENVFILE" ]; then
-  echo "error: $ENVFILE not found. Put the GoatCounter API key in it." >&2
+# The key comes from the environment in CI, where there is no .env.local to
+# read, and from .env.local when running locally. It is never echoed.
+if [ -n "$GOATCOUNTER_API_KEY" ]; then
+  KEY=$(printf '%s' "$GOATCOUNTER_API_KEY" | tr -d ' \t\r\n"')
+elif [ -f "$ENVFILE" ]; then
+  # Accepts either a bare key or NAME=key.
+  KEY=$(tr -d ' \t\r\n"' < "$ENVFILE" | sed 's/^.*=//')
+else
+  echo "error: set GOATCOUNTER_API_KEY, or put the key in $ENVFILE" >&2
   exit 1
 fi
 
-# Accepts either a bare key or NAME=key. Never echoed.
-KEY=$(tr -d ' \t\r\n"' < "$ENVFILE" | sed 's/^.*=//')
 if [ -z "$KEY" ]; then
-  echo "error: no API key found in $ENVFILE" >&2
+  echo "error: the GoatCounter API key is empty" >&2
   exit 1
 fi
 
